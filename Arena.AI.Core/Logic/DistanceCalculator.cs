@@ -42,41 +42,68 @@ public static class DistanceCalculator
         return true;
     }
 
-    public static void MoveAttackerCloserToTarget(Unit attacker, Unit target)
+    public static void MoveAttackerCloserToTarget(Unit attacker, Unit target, int[,] ? topologyGrid = null)
+{
+    double baseMovement = 1.0;
+
+    var moveSteps = Math.Ceiling(rnd.Next(attacker.Movement) * (1 - baseMovement) + baseMovement * attacker.Movement);
+
+    while (moveSteps >= DiagonalPenalty)
     {
-        double baseMovement = 1.0;
+        var xStep = Step(attacker.XPosition, target.XPosition);
+        var yStep = Step(attacker.YPosition, target.YPosition);
 
-        var moveSteps = Math.Ceiling(rnd.Next(attacker.Movement) * (1-baseMovement) + baseMovement * attacker.Movement);
+        int nextX = attacker.XPosition + xStep;
+        int nextY = attacker.YPosition + yStep;
 
-        while(moveSteps >= DiagonalPenalty)
+        int penalty = 1;
+        if (topologyGrid != null && nextX >= 0 && nextX < topologyGrid.GetLength(0) && nextY >= 0 && nextY < topologyGrid.GetLength(1))
         {
-            var xStep = Step(attacker.XPosition, target.XPosition);
-            var yStep = Step(attacker.YPosition, target.YPosition);
-
-            attacker.XPosition += xStep;
-            attacker.YPosition += yStep;
-
-            moveSteps -= Math.Sqrt(xStep*xStep + yStep * yStep);
-
-            if(CanAttackWithMovement(attacker, target))
+            penalty = topologyGrid[nextX, nextY];
+            if (penalty >= 1000)
             {
-                return;
+                break; 
             }
         }
 
-        if(Math.Abs(moveSteps - 1) < 0.1)
-        {
-            if(Math.Abs(attacker.XPosition - target.XPosition) > Math.Abs(attacker.YPosition - target.YPosition))
-            {
-                attacker.XPosition += attacker.XPosition > target.XPosition ? -1 : 1;
-            }
-            else
-            {
-                attacker.YPosition += attacker.YPosition > target.YPosition ? -1 : 1;
-            }
+        attacker.XPosition = nextX;
+        attacker.YPosition = nextY;
 
+        moveSteps -= penalty * Math.Sqrt(xStep * xStep + yStep * yStep);
+
+        if (CanAttackWithMovement(attacker, target))
+        {
+            return;
         }
     }
+
+    if (Math.Abs(moveSteps - 1) < 0.1)
+    {
+        int nextX = attacker.XPosition;
+        int nextY = attacker.YPosition;
+
+        if (Math.Abs(attacker.XPosition - target.XPosition) > Math.Abs(attacker.YPosition - target.YPosition))
+        {
+            nextX += attacker.XPosition > target.XPosition ? -1 : 1;
+        }
+        else
+        {
+            nextY += attacker.YPosition > target.YPosition ? -1 : 1;
+        }
+
+        int penalty = 1;
+        if (topologyGrid != null && nextX >= 0 && nextX < topologyGrid.GetLength(0) && nextY >= 0 && nextY < topologyGrid.GetLength(1))
+        {
+            penalty = topologyGrid[nextX, nextY];
+        }
+
+        if (penalty < 1000)
+        {
+            attacker.XPosition = nextX;
+            attacker.YPosition = nextY;
+        }
+    }
+}
 
     public static void Move(Unit unit, int x, int y)
     {

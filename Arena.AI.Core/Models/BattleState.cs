@@ -8,6 +8,7 @@ public class BattleState
     public Team TeamA { get; set; }
     public Team TeamB { get; set; }
     public NextUnitInfo NextUnitInfo { get; set; }
+    public int[,] ? TopologyGrid { get; set; }
     public string? Winner => TeamA.IsAnyoneAlive ? TeamB.IsAnyoneAlive ? null : TeamA.Name : TeamB.IsAnyoneAlive ? TeamB.Name : "Noone";
 }
 
