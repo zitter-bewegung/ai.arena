@@ -66,7 +66,7 @@ public static class UnitFactory
 
     static Dictionary<int, Dictionary<UnitType, UnitDefinition>> modes = new()
     {
-        //globally balanced (3.5)
+        //balanced by victory impact (3.5)
         [0] = new()
         {
             [UnitType.Light] = new UnitDefinition { Type = UnitType.Light, Attack = 15, Defence = 19, Range = 1, Movement = 12 },
@@ -196,10 +196,10 @@ public static class UnitFactory
     //new
     private static Dictionary<UnitType, UnitDefinition> _unitStats = new()
     {
-        [UnitType.Light] = new UnitDefinition { Type = UnitType.Light, Attack = 0, Defence = 0, Range = 1, Movement = 11 },
-        [UnitType.Heavy] = new UnitDefinition { Type = UnitType.Heavy, Attack = 0, Defence = 0, Range = 1, Movement = 5 },
-        [UnitType.Fast] = new UnitDefinition { Type = UnitType.Fast, Attack = 0, Defence = 0, Range = 1, Movement = 16 },
-        [UnitType.ShortRange] = new UnitDefinition { Type = UnitType.ShortRange, Attack = 30, Defence = 30, Range = 9, Movement = 5 },
-        [UnitType.LongRange] = new UnitDefinition { Type = UnitType.LongRange, Attack = 30, Defence = 30, Range = 18, Movement = 2 },
+        [UnitType.Light] = new UnitDefinition { Type = UnitType.Light, Attack = 22, Defence = 21, Range = 1, Movement = 12 },
+        [UnitType.Heavy] = new UnitDefinition { Type = UnitType.Heavy, Attack = 12, Defence = 29, Range = 1, Movement = 5 },
+        [UnitType.Fast] = new UnitDefinition { Type = UnitType.Fast, Attack = 30, Defence = 16, Range = 1, Movement = 17 },
+        [UnitType.ShortRange] = new UnitDefinition { Type = UnitType.ShortRange, Attack = 30, Defence = 1, Range = 7, Movement = 5 },
+        [UnitType.LongRange] = new UnitDefinition { Type = UnitType.LongRange, Attack = 9, Defence = 11, Range = 17, Movement = 2 },
     };
 }
